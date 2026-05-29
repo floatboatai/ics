@@ -1,0 +1,10 @@
+# Normalize line endings in the repository
+* text=auto
+
+# iCalendar files MUST use CRLF line endings (RFC 5545 §3.1).
+# Force CRLF on checkout on every platform so examples stay spec-conformant.
+*.ics text eol=crlf
+
+# Docs and source use LF
+*.md  text eol=lf
+*.py  text eol=lf

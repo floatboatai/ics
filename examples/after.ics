@@ -1,0 +1,56 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Floatboat//Automation Calendar//EN
+CALSCALE:GREGORIAN
+X-FLOATBOAT-EXPORT-SCHEMA:calendar-event-extension
+X-FLOATBOAT-PROFILE-VERSION:2
+X-FLOATBOAT-PROMPT-TEMPLATE;ID=match-preview;VERSION=1;LANG=zh-CN:深度搜
+ 索本场比赛（{{home}} vs {{away}}）赛前播报。请从网络抓取
+ 这两支球队近期的首发阵容、伤病情况、历史交锋记录
+ 和专家预测，并排版生成一份专属、高表现力的精美 HTML
+  报告，作为赛前全方位指南提供给用户。
+BEGIN:VEVENT
+UID:floatboat_calendar:niaUqsbie5QX7f3PTt@floatboat.local
+DTSTAMP:20260525T054011Z
+DTSTART:20260611T120000Z
+DTEND:20260611T140000Z
+SUMMARY:⚽️ Mexico 🇲🇽 vs South Africa 🇿🇦 | Group A
+DESCRIPTION:🏆 FIFA World Cup 2026\n\n🏟 Venue: Estadio Azteca, Mexico 
+ City, Mexico\n📅 Stage: Group A\n🔥 Note: 🌟 Opening Match!\n\n由 F
+ loatboat.ai 自动化生成与同步\n用 AI 把日历提醒变成可执
+ 行任务：https://floatboat.ai
+LOCATION:Estadio Azteca, Mexico City, Mexico
+X-FLOATBOAT-PROVIDER-KIND:floatboat_calendar
+X-FLOATBOAT-EVENT-ID:floatboat_calendar:niaUqsbie5QX7f3PTt
+X-FLOATBOAT-BINDING-ID:niaUqsbie5QX7f3PTt
+X-FLOATBOAT-TASK-ID:automation-task-D7JQ3Xxz
+X-FLOATBOAT-EXECUTION-MODE:READONLY
+X-FLOATBOAT-AUTOMATION-STATUS:active
+X-FLOATBOAT-OBJECTIVE-REF;TEMPLATE=match-preview;VERSION=1:home=Mexico 🇲
+ 🇽,away=South Africa 🇿🇦
+X-FLOATBOAT-AUTOMATION-TRIGGER-ANCHOR:start
+X-FLOATBOAT-AUTOMATION-TRIGGER-OFFSET-SECONDS:-7200
+END:VEVENT
+BEGIN:VEVENT
+UID:floatboat_calendar:VQEfEQERDXZmEBm1hY@floatboat.local
+DTSTAMP:20260525T054011Z
+DTSTART:20260611T160000Z
+DTEND:20260611T180000Z
+SUMMARY:⚽️ Korea Republic 🇰🇷 vs Czechia 🇨🇿 | Group A
+DESCRIPTION:🏆 FIFA World Cup 2026\n\n🏟 Venue: Estadio Guadalajara, Gu
+ adalajara, Mexico\n📅 Stage: Group A\n由 Floatboat.ai 自动化生成
+ 与同步\n用 AI 把日历提醒变成可执行任务：https://floatboat
+ .ai
+LOCATION:Estadio Guadalajara, Guadalajara, Mexico
+X-FLOATBOAT-PROVIDER-KIND:floatboat_calendar
+X-FLOATBOAT-EVENT-ID:floatboat_calendar:VQEfEQERDXZmEBm1hY
+X-FLOATBOAT-BINDING-ID:VQEfEQERDXZmEBm1hY
+X-FLOATBOAT-TASK-ID:automation-task-b2I8QAoT
+X-FLOATBOAT-EXECUTION-MODE:READONLY
+X-FLOATBOAT-AUTOMATION-STATUS:active
+X-FLOATBOAT-OBJECTIVE-REF;TEMPLATE=match-preview;VERSION=1:home=Korea Repub
+ lic 🇰🇷,away=Czechia 🇨🇿
+X-FLOATBOAT-AUTOMATION-TRIGGER-ANCHOR:start
+X-FLOATBOAT-AUTOMATION-TRIGGER-OFFSET-SECONDS:-7200
+END:VEVENT
+END:VCALENDAR
