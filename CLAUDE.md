@@ -1,6 +1,6 @@
 # 项目说明 / 避坑
 
-本仓库是一份**在 iCalendar (RFC 5545) 之上、面向 AI Agent 自动化日历的扩展规范**(Floatboat `X-FLOATBOAT-*` schema)。规范主体见 `SPEC.md`(正式标准,当前 v0.2),示例在 `examples/`,生成与校验脚本在 `tools/`。需求来源在同级 `../自动化任务调研/`。
+本仓库是一份**在 iCalendar (RFC 5545) 之上、面向 AI Agent 自动化日历的扩展规范**(Floatboat `X-FLOATBOAT-*` schema)。规范主体见 `SPEC.md`(正式标准,当前 v0.12),示例在 `examples/`,生成与校验脚本在 `tools/`。需求来源在同级 `../自动化任务调研/`。
 
 ## 环境避坑(运行脚本)
 

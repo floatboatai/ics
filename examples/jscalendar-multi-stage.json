@@ -1,0 +1,186 @@
+{
+  "@type": "Event",
+  "uid": "launch-floatboat-2-0@floatboat.local",
+  "title": "🚀 Floatboat 2.0 发布",
+  "description": "由 Floatboat.ai 自动化生成与同步\n多阶段发布流程：T-14 检查清单 → T-7 预热 → T-3 冒烟 → 发布日 → T+1 复盘",
+  "start": "2026-06-18T02:00:00",
+  "timeZone": "Etc/UTC",
+  "duration": "PT1H",
+  "prodId": "-//Floatboat//Automation Calendar//EN",
+  "x-floatboat": {
+    "exportSchema": "calendar-event-extension",
+    "profileVersion": 12,
+    "exportProfile": "trusted-extended-feed",
+    "providerKind": "floatboat_calendar",
+    "eventId": "floatboat_calendar:launch-floatboat-2-0",
+    "taskId": "automation-task-launch200",
+    "automationStatus": "active",
+    "executionMode": "standard",
+    "urgency": "soft",
+    "input": {
+      "source": "API",
+      "uri": "api://github/{{REPO}}"
+    },
+    "output": {
+      "channels": [
+        "FEISHU"
+      ],
+      "target": "feishu://chat/{{CHAT_ID}}",
+      "alertChannel": "BARK"
+    },
+    "retryPolicy": {
+      "max": 3,
+      "interval": "PT5M",
+      "backoff": "exponential"
+    },
+    "timeout": "PT15M",
+    "dryRun": false,
+    "recurType": "ONCE",
+    "promptTemplates": [
+      {
+        "id": "launch-checklist",
+        "version": 1,
+        "lang": "zh-CN",
+        "body": "为「{{product}}」发布生成上线前检查清单：覆盖灰度开关、回滚预案、监控看板与负责人签收，逐项列出并标注 owner。"
+      },
+      {
+        "id": "launch-teaser",
+        "version": 1,
+        "lang": "zh-CN",
+        "body": "为「{{product}}」撰写一条面向社媒的预热推文初稿：突出核心卖点与发布时间，控制在 140 字内，并附 3 个备选标题。"
+      },
+      {
+        "id": "launch-report",
+        "version": 1,
+        "lang": "zh-CN",
+        "body": "拉取「{{product}}」发布后 24 小时的关键指标（错误率、延迟、转化、活跃），与上一版本基线对比，生成一页式复盘报告。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "t-14",
+        "uid": "stage-t-14@floatboat.local",
+        "trigger": {
+          "@type": "OffsetTrigger",
+          "relativeTo": "start",
+          "offset": "-P14D"
+        },
+        "description": "T-14 生成上线前检查清单",
+        "action": "checklist",
+        "objective": {
+          "kind": "templateRef",
+          "template": "launch-checklist",
+          "version": 1,
+          "vars": {
+            "product": "Floatboat 2.0"
+          }
+        },
+        "outputChannels": [
+          "FEISHU"
+        ],
+        "executionMode": "standard"
+      },
+      {
+        "id": "t-7",
+        "uid": "stage-t-7@floatboat.local",
+        "trigger": {
+          "@type": "OffsetTrigger",
+          "relativeTo": "start",
+          "offset": "-P7D"
+        },
+        "description": "T-7 生成社媒预热推文初稿",
+        "action": "draft_content",
+        "objective": {
+          "kind": "templateRef",
+          "template": "launch-teaser",
+          "version": 1,
+          "vars": {
+            "product": "Floatboat 2.0"
+          }
+        },
+        "outputChannels": [
+          "FEISHU"
+        ],
+        "executionMode": "standard",
+        "dependsOn": [
+          "t-14"
+        ],
+        "dependencyPolicy": "ALL_SUCCEEDED"
+      },
+      {
+        "id": "t-3",
+        "uid": "stage-t-3@floatboat.local",
+        "trigger": {
+          "@type": "OffsetTrigger",
+          "relativeTo": "start",
+          "offset": "-P3D"
+        },
+        "description": "T-3 预发布环境全链路冒烟测试",
+        "action": "report",
+        "objective": {
+          "kind": "inline",
+          "text": "对「Floatboat 2.0」预发布环境执行全链路冒烟测试，汇总通过/失败用例并标红阻断项。"
+        },
+        "outputChannels": [
+          "WEBHOOK"
+        ],
+        "executionMode": "readonly",
+        "dependsOn": [
+          "t-14"
+        ],
+        "dependencyPolicy": "ALL_SUCCEEDED"
+      },
+      {
+        "id": "t-0",
+        "uid": "stage-t-0@floatboat.local",
+        "trigger": {
+          "@type": "OffsetTrigger",
+          "relativeTo": "start",
+          "offset": "PT0S"
+        },
+        "description": "发布日 上线最终确认",
+        "action": "reminder",
+        "objective": {
+          "kind": "inline",
+          "text": "发布日：推送上线检查清单的最终确认与值班联系人，确保各 owner 就位。"
+        },
+        "outputChannels": [
+          "FEISHU"
+        ],
+        "executionMode": "readonly",
+        "dependsOn": [
+          "t-14",
+          "t-3"
+        ],
+        "dependencyPolicy": "ALL_SUCCEEDED"
+      },
+      {
+        "id": "t+1",
+        "uid": "stage-t+1@floatboat.local",
+        "trigger": {
+          "@type": "OffsetTrigger",
+          "relativeTo": "start",
+          "offset": "P1D"
+        },
+        "description": "T+1 发布后 24h 指标复盘",
+        "action": "report",
+        "objective": {
+          "kind": "templateRef",
+          "template": "launch-report",
+          "version": 1,
+          "vars": {
+            "product": "Floatboat 2.0"
+          }
+        },
+        "outputChannels": [
+          "FEISHU"
+        ],
+        "executionMode": "readonly",
+        "dependsOn": [
+          "t-0"
+        ],
+        "dependencyPolicy": "ALL_FINISHED"
+      }
+    ]
+  }
+}

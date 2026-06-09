@@ -1,0 +1,281 @@
+{
+  "document": "FB-ICAL-AUTO",
+  "specificationVersion": "0.12",
+  "profileVersion": 12,
+  "generatedAt": "2026-06-08T00:00:00Z",
+  "summary": {
+    "total": 18,
+    "positive": 6,
+    "negative": 12,
+    "passed": 18
+  },
+  "cases": [
+    {
+      "name": "after.ics",
+      "format": "ics",
+      "kind": "positive",
+      "expectedValid": true,
+      "actualValid": true,
+      "errors": []
+    },
+    {
+      "name": "public-snapshot.ics",
+      "format": "ics",
+      "kind": "positive",
+      "expectedValid": true,
+      "actualValid": true,
+      "errors": []
+    },
+    {
+      "name": "multi-stage.ics",
+      "format": "ics",
+      "kind": "positive",
+      "expectedValid": true,
+      "actualValid": true,
+      "errors": []
+    },
+    {
+      "name": "threshold-trigger.ics",
+      "format": "ics",
+      "kind": "positive",
+      "expectedValid": true,
+      "actualValid": true,
+      "errors": []
+    },
+    {
+      "name": "trend-trigger.ics",
+      "format": "ics",
+      "kind": "positive",
+      "expectedValid": true,
+      "actualValid": true,
+      "errors": []
+    },
+    {
+      "name": "jscalendar-multi-stage.json",
+      "format": "jscalendar",
+      "kind": "positive",
+      "expectedValid": true,
+      "actualValid": true,
+      "errors": []
+    },
+    {
+      "name": "public-snapshot-leaks-task-id",
+      "format": "ics",
+      "kind": "negative",
+      "validator": "export-profile",
+      "description": "public-snapshot must not emit trusted-feed-only task IDs",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "X-FLOATBOAT-TASK-ID"
+      ],
+      "errors": [
+        "X-FLOATBOAT-TASK-ID"
+      ],
+      "matchedExpectedErrors": [
+        "X-FLOATBOAT-TASK-ID"
+      ]
+    },
+    {
+      "name": "trusted-feed-leaks-runtime-state",
+      "format": "ics",
+      "kind": "negative",
+      "validator": "export-profile",
+      "description": "trusted-extended-feed must still omit forbidden runtime state",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "X-FLOATBOAT-LAST-RUN-STATUS"
+      ],
+      "errors": [
+        "X-FLOATBOAT-LAST-RUN-STATUS"
+      ],
+      "matchedExpectedErrors": [
+        "X-FLOATBOAT-LAST-RUN-STATUS"
+      ]
+    },
+    {
+      "name": "missing-export-profile",
+      "format": "ics",
+      "kind": "negative",
+      "validator": "export-profile",
+      "description": "profile-version 12 snapshots should declare an export profile",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "X-FLOATBOAT-EXPORT-PROFILE"
+      ],
+      "errors": [
+        "X-FLOATBOAT-EXPORT-PROFILE"
+      ],
+      "matchedExpectedErrors": [
+        "X-FLOATBOAT-EXPORT-PROFILE"
+      ]
+    },
+    {
+      "name": "input-uri-missing-placeholder",
+      "format": "ics",
+      "kind": "negative",
+      "validator": "security-placeholders",
+      "description": "INPUT-URI must contain a server-injected placeholder",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "X-FLOATBOAT-INPUT-URI:missing-placeholder"
+      ],
+      "errors": [
+        "X-FLOATBOAT-INPUT-URI:missing-placeholder"
+      ],
+      "matchedExpectedErrors": [
+        "X-FLOATBOAT-INPUT-URI:missing-placeholder"
+      ]
+    },
+    {
+      "name": "input-uri-leaks-token",
+      "format": "ics",
+      "kind": "negative",
+      "validator": "security-placeholders",
+      "description": "INPUT-URI must not include token-like query parameters",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "X-FLOATBOAT-INPUT-URI:secret-query"
+      ],
+      "errors": [
+        "X-FLOATBOAT-INPUT-URI:secret-query"
+      ],
+      "matchedExpectedErrors": [
+        "X-FLOATBOAT-INPUT-URI:secret-query"
+      ]
+    },
+    {
+      "name": "output-target-raw-webhook",
+      "format": "ics",
+      "kind": "negative",
+      "validator": "security-placeholders",
+      "description": "OUTPUT-TARGET must not expose raw hook/webhook HTTPS URLs",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "X-FLOATBOAT-OUTPUT-TARGET:missing-placeholder",
+        "X-FLOATBOAT-OUTPUT-TARGET:raw-webhook-url"
+      ],
+      "errors": [
+        "X-FLOATBOAT-OUTPUT-TARGET:missing-placeholder",
+        "X-FLOATBOAT-OUTPUT-TARGET:raw-webhook-url"
+      ],
+      "matchedExpectedErrors": [
+        "X-FLOATBOAT-OUTPUT-TARGET:missing-placeholder",
+        "X-FLOATBOAT-OUTPUT-TARGET:raw-webhook-url"
+      ]
+    },
+    {
+      "name": "jscalendar-public-snapshot-leaks-task-id",
+      "format": "jscalendar",
+      "kind": "negative",
+      "validator": "jscalendar-export-profile",
+      "description": "JSCalendar public-snapshot must not emit trusted-feed-only task IDs",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "x-floatboat.taskId"
+      ],
+      "errors": [
+        "x-floatboat.taskId"
+      ],
+      "matchedExpectedErrors": [
+        "x-floatboat.taskId"
+      ]
+    },
+    {
+      "name": "jscalendar-trusted-feed-leaks-runtime-state",
+      "format": "jscalendar",
+      "kind": "negative",
+      "validator": "jscalendar-export-profile",
+      "description": "JSCalendar trusted feeds must still omit runtime state",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "x-floatboat.lastRunStatus"
+      ],
+      "errors": [
+        "x-floatboat.lastRunStatus"
+      ],
+      "matchedExpectedErrors": [
+        "x-floatboat.lastRunStatus"
+      ]
+    },
+    {
+      "name": "jscalendar-missing-export-profile",
+      "format": "jscalendar",
+      "kind": "negative",
+      "validator": "jscalendar-export-profile",
+      "description": "JSCalendar projections must declare an export profile",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "x-floatboat.exportProfile"
+      ],
+      "errors": [
+        "x-floatboat.exportProfile"
+      ],
+      "matchedExpectedErrors": [
+        "x-floatboat.exportProfile"
+      ]
+    },
+    {
+      "name": "jscalendar-input-uri-missing-placeholder",
+      "format": "jscalendar",
+      "kind": "negative",
+      "validator": "jscalendar-security-placeholders",
+      "description": "JSCalendar input.uri must contain a server-injected placeholder",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "x-floatboat.input.uri:missing-placeholder"
+      ],
+      "errors": [
+        "x-floatboat.input.uri:missing-placeholder"
+      ],
+      "matchedExpectedErrors": [
+        "x-floatboat.input.uri:missing-placeholder"
+      ]
+    },
+    {
+      "name": "jscalendar-input-uri-leaks-token",
+      "format": "jscalendar",
+      "kind": "negative",
+      "validator": "jscalendar-security-placeholders",
+      "description": "JSCalendar input.uri must not include token-like query parameters",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "x-floatboat.input.uri:secret-query"
+      ],
+      "errors": [
+        "x-floatboat.input.uri:secret-query"
+      ],
+      "matchedExpectedErrors": [
+        "x-floatboat.input.uri:secret-query"
+      ]
+    },
+    {
+      "name": "jscalendar-output-target-raw-webhook",
+      "format": "jscalendar",
+      "kind": "negative",
+      "validator": "jscalendar-security-placeholders",
+      "description": "JSCalendar output.target must not expose raw hook/webhook HTTPS URLs",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedErrors": [
+        "x-floatboat.output.target:raw-webhook-url"
+      ],
+      "errors": [
+        "x-floatboat.output.target:raw-webhook-url"
+      ],
+      "matchedExpectedErrors": [
+        "x-floatboat.output.target:raw-webhook-url"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "document": "FB-ICAL-AUTO",
+  "specificationVersion": "0.12",
+  "profileIdentifier": "calendar-event-extension",
+  "profileVersion": 12,
+  "exportProfiles": {
+    "publicSnapshot": {
+      "description": "User-downloadable or shareable .ics snapshot. It preserves presentation and safe declarative automation fields, but omits internal IDs, workspace context, and runtime state.",
+      "mayEmitPolicies": [
+        "public-snapshot-allowed"
+      ]
+    },
+    "trustedExtendedFeed": {
+      "description": "Floatboat-controlled extended feed or signed partner channel. It may carry opaque identity fields needed for re-binding and dedupe.",
+      "mayEmitPolicies": [
+        "public-snapshot-allowed",
+        "trusted-feed-only"
+      ]
+    }
+  },
+  "canonicalExecutionMode": {
+    "values": [
+      "readonly",
+      "standard"
+    ],
+    "legacyAliases": {
+      "READONLY": "readonly",
+      "ASSIST": "standard",
+      "AUTONOMOUS": "standard"
+    },
+    "note": "Fine-grained autonomy is controlled by source-of-truth trust policies and actionCapabilities, not by .ics alone."
+  },
+  "fields": [
+    {
+      "internalName": "ExportProfile",
+      "iCalendarProperty": "X-FLOATBOAT-EXPORT-PROFILE",
+      "jsCalendarPath": "x-floatboat.exportProfile",
+      "exportPolicy": "public-snapshot-allowed",
+      "notes": "Declares whether the snapshot was generated as public-snapshot or trusted-extended-feed."
+    },
+    {
+      "internalName": "CalendarEvent.providerKind",
+      "iCalendarProperty": "X-FLOATBOAT-PROVIDER-KIND",
+      "jsCalendarPath": "x-floatboat.providerKind",
+      "exportPolicy": "public-snapshot-allowed",
+      "notes": "Aligns with CalendarProviderKind values such as floatboat_calendar, system_calendar, google_calendar, floatboat_ics_subscription, and external_ics_subscription."
+    },
+    {
+      "internalName": "CalendarEvent.id",
+      "iCalendarProperty": "X-FLOATBOAT-EVENT-ID",
+      "jsCalendarPath": "x-floatboat.eventId",
+      "exportPolicy": "trusted-feed-only",
+      "notes": "Opaque canonical event ID; public user-download snapshots SHOULD omit it and re-bind via UID plus the server source of truth."
+    },
+    {
+      "internalName": "CalendarEventAutomationProfile.bindingId",
+      "iCalendarProperty": "X-FLOATBOAT-BINDING-ID",
+      "jsCalendarPath": "x-floatboat.bindingId",
+      "exportPolicy": "trusted-feed-only",
+      "notes": "Automation binding ID used for trusted Floatboat extended feeds and subscription dedupe."
+    },
+    {
+      "internalName": "CalendarEventAutomationProfile.taskId",
+      "iCalendarProperty": "X-FLOATBOAT-TASK-ID",
+      "jsCalendarPath": "x-floatboat.taskId",
+      "exportPolicy": "trusted-feed-only",
+      "notes": "Stable automation task/template identifier; omitted from generic public snapshots."
+    },
+    {
+      "internalName": "CalendarEventAutomationProfile.workspaceId",
+      "iCalendarProperty": "X-FLOATBOAT-WORKSPACE-ID",
+      "jsCalendarPath": "x-floatboat.workspace.id",
+      "exportPolicy": "trusted-feed-only",
+      "notes": "Workspace identifier; may reveal tenant structure and therefore is not part of public snapshots."
+    },
+    {
+      "internalName": "CalendarEventAutomationProfile.workspaceName",
+      "iCalendarProperty": "X-FLOATBOAT-WORKSPACE-NAME",
+      "jsCalendarPath": "x-floatboat.workspace.name",
+      "exportPolicy": "trusted-feed-only",
+      "notes": "Human-readable workspace label; consumers MAY use it for calendarTitle in trusted feeds."
+    },
+    {
+      "internalName": "CalendarEventAutomationProfile.status",
+      "iCalendarProperty": "X-FLOATBOAT-AUTOMATION-STATUS",
+      "jsCalendarPath": "x-floatboat.automationStatus",
+      "exportPolicy": "trusted-feed-only",
+      "notes": "Canonical values are active, paused, and archived; public snapshots omit it and consumers default to active when absent."
+    },
+    {
+      "internalName": "CalendarEventAutomationProfile.executionMode",
+      "iCalendarProperty": "X-FLOATBOAT-EXECUTION-MODE",
+      "jsCalendarPath": "x-floatboat.executionMode",
+      "exportPolicy": "trusted-feed-only",
+      "notes": "v0.12 canonical tokens are readonly and standard, matching AutomationTaskExecutionMode; legacy READONLY maps to readonly, ASSIST/AUTONOMOUS map to standard."
+    },
+    {
+      "internalName": "FloatboatTaskBinding.lastRunStatus",
+      "legacyIcalendarProperty": "X-FLOATBOAT-LAST-RUN-STATUS",
+      "jsCalendarPath": null,
+      "exportPolicy": "forbidden-runtime-state",
+      "notes": "Runtime state is accepted only for backward-compatible reads; conforming v0.12 producers MUST NOT emit it."
+    },
+    {
+      "internalName": "AutomationTriggerPolicy",
+      "iCalendarProperty": [
+        "X-FLOATBOAT-AUTOMATION-TRIGGER-ANCHOR",
+        "X-FLOATBOAT-AUTOMATION-TRIGGER-OFFSET-SECONDS",
+        "X-FLOATBOAT-AUTOMATION-TRIGGER-AT",
+        "VALARM.TRIGGER"
+      ],
+      "jsCalendarPath": "x-floatboat.triggerPolicy / x-floatboat.stages[].trigger",
+      "exportPolicy": "public-snapshot-allowed",
+      "notes": "Relative policies align with TRIGGER;RELATED=START|END; absolute policies use X-FLOATBOAT-AUTOMATION-TRIGGER-AT in legacy single-stage form."
+    },
+    {
+      "internalName": "TaskSpec.objective",
+      "iCalendarProperty": [
+        "X-FLOATBOAT-OBJECTIVE-REF",
+        "X-FLOATBOAT-AUTOMATION-OBJECTIVE"
+      ],
+      "jsCalendarPath": "x-floatboat.objective / x-floatboat.stages[].objective",
+      "exportPolicy": "public-snapshot-allowed",
+      "notes": "OBJECTIVE-REF is authoritative when present; AUTOMATION-OBJECTIVE remains a legacy expanded cache."
+    },
+    {
+      "internalName": "AutomationTaskSourceLink.source",
+      "iCalendarProperty": null,
+      "jsCalendarPath": null,
+      "exportPolicy": "source-of-truth-only",
+      "notes": "Source event links are internal binding context; do not mint X-FLOATBOAT-SOURCE-EVENT-ID for public exchange."
+    },
+    {
+      "internalName": "AutomationTaskSourceLink.originSource",
+      "iCalendarProperty": null,
+      "jsCalendarPath": null,
+      "exportPolicy": "source-of-truth-only",
+      "notes": "Origin source links are preserved in the server store for provenance and should not be serialized into .ics."
+    },
+    {
+      "internalName": "AutomationTaskTrustPolicySummary / actionCapabilities",
+      "iCalendarProperty": null,
+      "jsCalendarPath": null,
+      "exportPolicy": "source-of-truth-only",
+      "notes": "Fine-grained autonomy permissions remain in the authoritative task record; executionMode alone never grants capabilities."
+    },
+    {
+      "internalName": "FloatboatTaskRun / runtimeSessionId / attempt",
+      "iCalendarProperty": null,
+      "jsCalendarPath": null,
+      "exportPolicy": "forbidden-runtime-state",
+      "notes": "Run attempts, session IDs, errors, and timestamps are runtime state and MUST NOT be written to .ics or JSCalendar snapshots."
+    },
+    {
+      "internalName": "FloatboatTaskPrepBundle.sourceEventId",
+      "iCalendarProperty": null,
+      "jsCalendarPath": null,
+      "exportPolicy": "source-of-truth-only",
+      "notes": "Preparation bundles are implementation-owned artifacts keyed by sourceEventId inside the server store."
+    }
+  ]
+}
